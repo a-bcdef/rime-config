@@ -1,0 +1,7 @@
+distribution_code_name: Weasel		# 发行版代码名（小狼毫）
+distribution_name: "小狼毫"			# 发行版中文名称
+distribution_version: 0.17.4			# 小狼毫版本号
+install_time: "Sat Apr 11 01:38:04 2026"		# 安装时间
+installation_id: "HPEliteDesk"		# 设备唯一标识（用于区分不同电脑）
+rime_version: 1.13.1				# RIME核心引擎版本
+sync_dir: 'C:\\Users\\Administrator\\Nutstore\\1\\RimeSync'	# 用户数据同步目录（外部备份/网盘路径）

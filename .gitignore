@@ -1,0 +1,8 @@
+build/
+sync/
+
+*.log
+*.db
+*.userdb/
+wubi86.userdb/
+w-pinyin.userdb/

@@ -1,0 +1,101 @@
+# Rime schema settings
+# encoding: utf-8
+
+schema:
+  schema_id: wubi86_pinyin_simp	# 方案ID
+  name: "五拼混输·原装"		# 方案显示名称
+  version: "0.9"			# 版本号	
+  author:
+    - 發明人 王永民先生
+  description: |			# 方案描述
+    五筆字型86版＋漢語拼音混合輸入。
+    碼表源自 ibus-table
+  dependencies:			# 依赖的其他方案
+    - w-pinyin_simp
+
+switches:				# 输入模式开关
+  - name: ascii_mode			# 中英文切换
+    reset: 0				# 默认状态（0=中文）
+    states: [ 中文, 西文 ]		# 状态显示文字
+  - name: full_shape			# 全角/半角
+    states: [ 半角, 全角 ]
+  - name: extended_charset		# 字符集
+    states: [ 常用, 增廣 ]
+  - name: ascii_punct			# 中文/英文标点
+    states: [ 。，, ．， ]
+
+engine:				# 引擎组件
+  processors:			# 按键处理器
+    - ascii_composer			# ASCII处理
+    - recognizer			# 模式识别
+    - key_binder			# 按键绑定
+    - speller			# 拼写处理
+    - punctuator			# 标点处理
+    - selector			# 候选选择
+    - navigator			# 导航
+    - express_editor			# 编辑器
+  segmentors:			# 段落分割器
+    - ascii_segmentor			# ASCII分割
+    - matcher			# 匹配器
+    - abc_segmentor			# 拼音分割
+    - punct_segmentor		# 标点分割
+    - fallback_segmentor		# 回退分割
+  translators:			# 转换器
+    - punct_translator			# 标点转换
+    - reverse_lookup_translator		# 反查转换
+    - table_translator			 # 码表转换
+
+ # 开启自动造词相关设置，将下面四项都改为 true
+  enable_sentence: true                # 句子输入模式
+  enable_user_dict: true               # 是否开启用户词典（用户词典记录动态字词频，用户词）
+  enable_encoder: true                  # 自动造词
+  encode_commit_history: true          # 是否对已上屏的词自动造词
+
+  max_phrase_length: 10                 # 自动生成词的最大长度
+  user_dict: zhyfeng_auto                       # 用户词典名
+  db_class: stabledb                     # 用户词典类型 userdb - 二进制 / tabledb - 人类语言
+  disable_user_dict_for_patterns:       # 不需要录入用户词典的编码
+    - "^z.*$"
+
+
+
+speller:
+  delimiter: " ;'"			# 编码分隔符
+  #max_code_length: 4  # 四碼頂字上屏	# 四碼頂字上屏（已注释）
+
+translator:
+  dictionary: wubi86			# 主词典
+  prism: wubi86_pinyin_simp		# 棱镜文件
+
+  enable_charset_filter: true		# 启用字符集过滤
+  enable_sentence: true		# 启用句子模式
+  enable_encoder: true		# 启用自动造词
+  encode_commit_history: true		 # 对已上屏词自动造词
+  max_phrase_length: 4		# 最大词组长度
+  disable_user_dict_for_patterns:	# 不记录用户词典的编码
+    - "^z.*$"
+
+abc_segmentor:
+  extra_tags:			# 额外标签
+    - reverse_lookup			# 反查标签
+
+reverse_lookup:			# 反查（拼音输入）设置
+  dictionary: w-pinyin		# 拼音词典
+  prefix: "`"			# 反查前缀（按`后输入拼音）
+  suffix: "'"				# 后缀
+  tips: 〔拼音〕			# 提示文字
+  preedit_format:			# 拼音格式转换		
+    - xform/([nl])v/$1ü/		# nv→nü, lv→lü
+    - xform/([nl])ue/$1üe/		 # nue→nüe, lue→lüe
+    - xform/([jqxy])v/$1u/		 # jv→ju, qv→qu, xv→xu, yv→yu
+
+punctuator:
+  import_preset: default		# 导入默认标点设置
+
+key_binder:
+  import_preset: default		# 导入默认按键绑定
+
+recognizer:
+  import_preset: default		 # 导入默认识别器
+  patterns:
+    reverse_lookup: "`[a-z]*'?$"		# 反查匹配模式（以`开头，后跟字母，可选'结尾）

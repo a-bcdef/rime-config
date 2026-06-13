@@ -1,0 +1,11 @@
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Thu Apr 16 20:41:42 2026"
+  rime_version: 1.13.1
+patch:
+  menu:
+    page_size: 10
+  schema_list:
+    - {schema: wubi86_pinyin_simp}
